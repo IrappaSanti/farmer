@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.example.farmer.ui.home.HomeFragment"
+        android:label="@string/menu_home"
+        tools:layout="@layout/fragment_home">
+        
+        <action
+            android:id="@+id/action_home_to_site"
+            app:destination="@id/nav_site" />
+        <action
+            android:id="@+id/action_home_to_site_details"
+            app:destination="@+id/nav_site_details"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_site"
+        android:name="com.example.farmer.ui.site.SiteFragment"
+        android:label="Sites"
+        tools:layout="@layout/fragment_site">
+        
+        <action
+            android:id="@+id/action_site_to_site_details"
+            app:destination="@id/nav_site_details" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_site_details"
+        android:name="com.example.farmer.ui.site.SiteDetailsFragment"
+        android:label="Add New Site"
+        tools:layout="@layout/fragment_site_details" />
+
+
+</navigation>
