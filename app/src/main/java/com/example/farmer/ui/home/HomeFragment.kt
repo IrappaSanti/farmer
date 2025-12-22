@@ -15,6 +15,8 @@ import com.example.farmer.R
 import com.example.farmer.databinding.FragmentHomeBinding
 import com.example.farmer.livekit.LiveKitManager
 import com.example.farmer.session.SessionManager
+import org.json.JSONArray
+import org.json.JSONObject
 
 class HomeFragment : Fragment() {
 
@@ -141,42 +143,38 @@ class HomeFragment : Fragment() {
             // Determine current screen name
             val currentScreen = getCurrentScreenName()
 
-            // Prepare data map
+            // Build sites JSONArray
+            val sitesArray = org.json.JSONArray()
+            listOf(
+                mapOf(
+                    "siteName" to "Radhika Ashish Tote",
+                    "wkt" to "POLYGON ((77.43286237120628 21.325576951879647,77.43304274976254 21.326112578721293,77.43401270359755 21.32579307676471,77.4340945109725 21.325079113867005,77.43286237120628 21.325576951879647))",
+                    "id" to 116687
+                ),
+                mapOf(
+                    "siteName" to "Ganeshrao Namdevrao Naware",
+                    "wkt" to "POLYGON ((77.42314003407955 21.263240387495312,77.42186933755875 21.263260384415492,77.42175735533237 21.264091816458635,77.42314741015434 21.26419742455196,77.42314003407955 21.263240387495312))",
+                    "id" to 116694
+                )
+            ).forEach { site ->
+                val siteObj = org.json.JSONObject()
+                site.forEach { (k, v) -> siteObj.put(k, v) }
+                sitesArray.put(siteObj)
+            }
+
+            // Prepare data map with JSONArray
             val dataMap = mapOf(
                 "type" to "app_site_list",
                 "screen_name" to currentScreen,
                 "farmer_name" to farmerName,
                 "farmer_id" to (farmerId ?: ""),
-                "sites" to listOf(
-                    mapOf(
-                        "siteName" to "Radhika Ashish Tote",
-                        "wkt" to "POLYGON ((77.43286237120628 21.325576951879647,77.43304274976254 21.326112578721293,77.43401270359755 21.32579307676471,77.4340945109725 21.325079113867005,77.43286237120628 21.325576951879647))",
-                        "id" to 116687
-                    ),
-                    mapOf(
-                        "siteName" to "Ganeshrao Namdevrao Naware",
-                        "wkt" to "POLYGON ((77.42314003407955 21.263240387495312,77.42186933755875 21.263260384415492,77.42175735533237 21.264091816458635,77.42314741015434 21.26419742455196,77.42314003407955 21.263240387495312))",
-                        "id" to 116694
-                    )
-                ),
+                "sites" to sitesArray,
                 "event" to "app_opened",
                 "timestamp" to System.currentTimeMillis()
             )
 
             Log.d("HomeFragment", "Sending data to LiveKit: $dataMap")
 
-//            val sites = listOf(
-//                mapOf(
-//                    "siteName" to "Radhika Ashish Tote",
-//                    "wkt" to "POLYGON ((77.43286237120628 21.325576951879647,77.43304274976254 21.326112578721293,77.43401270359755 21.32579307676471,77.4340945109725 21.325079113867005,77.43286237120628 21.325576951879647))",
-//                    "id" to 116687
-//                ),
-//                mapOf(
-//                    "siteName" to "Ganeshrao Namdevrao Naware",
-//                    "wkt" to "POLYGON ((77.42314003407955 21.263240387495312,77.42186933755875 21.263260384415492,77.42175735533237 21.264091816458635,77.42314741015434 21.26419742455196,77.42314003407955 21.263240387495312))",
-//                    "id" to 116694
-//                )
-//            )
 
             // Send to LiveKit
             manager.sendDataMessage(dataMap)

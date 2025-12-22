@@ -485,7 +485,29 @@ class LiveKitManager(
             try {
                 val json = JSONObject().apply {
                     data.forEach { (key, value) ->
-                        put(key, value)
+                        // Handle different value types including JSONArray
+                        when (value) {
+                            is org.json.JSONArray -> put(key, value)
+                            is org.json.JSONObject -> put(key, value)
+                            is List<*> -> {
+                                // Convert List to JSONArray
+                                val jsonArray = org.json.JSONArray()
+                                value.forEach { item ->
+                                    when (item) {
+                                        is Map<*, *> -> {
+                                            val jsonObj = org.json.JSONObject()
+                                            (item as Map<String, Any>).forEach { (k, v) ->
+                                                jsonObj.put(k, v)
+                                            }
+                                            jsonArray.put(jsonObj)
+                                        }
+                                        else -> jsonArray.put(item)
+                                    }
+                                }
+                                put(key, jsonArray)
+                            }
+                            else -> put(key, value)
+                        }
                     }
                     // Always include user ID
                     currentUserId?.let { put("user_id", it) }
