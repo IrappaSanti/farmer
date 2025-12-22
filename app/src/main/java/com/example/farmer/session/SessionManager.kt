@@ -21,7 +21,7 @@ class SessionManager(context: Context) {
         // Dummy credentials for farmer login
         const val DUMMY_FARMER_ID = "dinesh"
         const val DUMMY_FARMER_PASSWORD = "farmer@123"
-        const val DUMMY_FARMER_NAME = "Ramesh Kumar"
+        const val DUMMY_FARMER_NAME = "Bhaveesh"
     }
     
     /**
@@ -40,6 +40,10 @@ class SessionManager(context: Context) {
      */
     fun isLoggedIn(): Boolean {
         return prefs.getBoolean(KEY_IS_LOGGED_IN, false)
+    }
+
+    fun getFarmerName(): String? {
+        return prefs.getString(DUMMY_FARMER_NAME,null)
     }
     
     /**

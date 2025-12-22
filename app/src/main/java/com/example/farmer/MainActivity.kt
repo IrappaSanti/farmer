@@ -140,6 +140,13 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    fun getLiveKitManager(): LiveKitManager? {
+        return if (::globalLiveKitManager.isInitialized) {
+            globalLiveKitManager
+        } else {
+            null
+        }
+    }
 
     override fun onSupportNavigateUp(): Boolean {
         val navController = findNavController(R.id.my_nav_host_fragment)

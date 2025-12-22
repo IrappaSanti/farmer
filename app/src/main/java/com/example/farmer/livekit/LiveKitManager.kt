@@ -33,7 +33,7 @@ import java.util.concurrent.TimeUnit
  */
 class LiveKitManager(
     private val context: Context,
-    private val baseUrl: String = "https://qna.doordrishti.ai/" // Backend URL for token generation
+    private val baseUrl: String = "https://bmgf-backend.doordrishti.ai/" // Backend URL for token generation
 ) : DefaultLifecycleObserver {
 
     companion object {
@@ -490,6 +490,10 @@ class LiveKitManager(
                     // Always include user ID
                     currentUserId?.let { put("user_id", it) }
                 }
+
+                Log.i( "data: ", data.toString())
+
+                Log.i( "sendDataMessage: ", json.toString())
 
                 val dataBytes = json.toString().toByteArray(Charsets.UTF_8)
                 room?.localParticipant?.publishData(dataBytes)

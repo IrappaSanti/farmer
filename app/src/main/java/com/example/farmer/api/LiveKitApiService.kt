@@ -7,7 +7,7 @@ import retrofit2.http.Query
 
 interface LiveKitApiService {
     
-    @GET("qna/livekit/token")
+    @GET("api/get_livekit_token")
     suspend fun getToken(
         @Query("identity") identity: String? = null,
         @Query("room_name") roomName: String? = null
